@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10121f">
+  <title>Gallery | suchi</title>
+  <style>
+    :root { color-scheme: dark; --ink: #f7f4ff; --muted: #aaa8c2; --pink: #ff72b6; --blue: #8c9eff; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: radial-gradient(ellipse at 18% 18%, #38275f 0, transparent 42%), radial-gradient(ellipse at 84% 80%, #183e5d 0, transparent 40%), #10121f; }
+    body::before, body::after { content: ""; position: fixed; border-radius: 50%; filter: blur(1px); pointer-events: none; z-index: -1; }
+    body::before { width: 16rem; height: 16rem; top: 9%; right: 12%; border: 1px solid #ffffff16; box-shadow: 0 0 70px #9b77ff18, inset 0 0 60px #9b77ff0c; }
+    body::after { width: 25rem; height: 25rem; bottom: -15rem; left: -8rem; background: #61d5ff0b; }
+    .site-header { width: min(1100px, 90vw); margin: 0 auto; padding: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .brand { color: var(--ink); text-decoration: none; font-weight: 800; letter-spacing: -.04em; font-size: 1.15rem; }
+    nav { display: flex; gap: .5rem; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; padding: .65rem .9rem; border-radius: 999px; font-size: .9rem; transition: color .2s, background .2s; }
+    nav a:hover, nav a[aria-current="page"] { color: var(--ink); background: #ffffff12; }
+    main { width: min(1100px, 90vw); margin: 0 auto; padding: 3rem 0 5rem; }
+    .intro { margin-bottom: 2rem; }
+    .eyebrow { display: inline-flex; align-items: center; gap: .6rem; color: #d2caff; font-size: .75rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .spark { width: 7px; height: 7px; border-radius: 50%; background: #b5a4ff; box-shadow: 0 0 14px #b5a4ff; }
+    h1 { margin: 1rem 0 .6rem; font-size: clamp(3rem, 8vw, 5.5rem); line-height: 1; letter-spacing: -.075em; }
+    h1 span { color: transparent; background: linear-gradient(100deg, #fff 16%, #d9caff 47%, #ff9bc7 82%); background-clip: text; -webkit-background-clip: text; }
+    .intro p { margin: 0; max-width: 38rem; color: var(--muted); line-height: 1.75; }
+    .gallery { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1rem; }
+    .tile { position: relative; min-height: 230px; overflow: hidden; isolation: isolate; grid-column: span 4; border: 1px solid #ffffff20; border-radius: 22px; background: #ffffff09; box-shadow: 0 20px 50px #0003; animation: rise .8s both; }
+    .tile:nth-child(2) { animation-delay: .08s; } .tile:nth-child(3) { animation-delay: .16s; } .tile:nth-child(4) { animation-delay: .24s; } .tile:nth-child(5) { animation-delay: .32s; } .tile:nth-child(6) { animation-delay: .4s; }
+    .art { position: absolute; inset: 0; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+    .tile:hover .art { transform: scale(1.06); }
+    .tile::after { content: ""; position: absolute; z-index: 1; inset: 35% 0 0; background: linear-gradient(transparent, #10121fe8); }
+    .caption { position: absolute; z-index: 2; left: 1.2rem; right: 1.2rem; bottom: 1.1rem; }
+    .caption h2 { margin: 0 0 .25rem; font-size: 1.1rem; letter-spacing: -.02em; }
+    .caption p { margin: 0; color: #c2bfd3; font-size: .87rem; }
+    .aurora { background: radial-gradient(ellipse at 72% 24%, #ffb8cf 0 5%, transparent 28%), radial-gradient(ellipse at 30% 65%, #7655bc 0 8%, transparent 48%), linear-gradient(145deg,#182b50,#426d92 48%,#e08da9); }
+    .aurora::before { content: ""; position: absolute; width: 72%; height: 130%; left: 8%; top: 28%; border-radius: 50%; border: 1px solid #ffffff45; transform: rotate(-24deg); box-shadow: 0 0 32px #b8d7ff70, inset 0 0 34px #d6b9ff38; }
+    .bloom { background: radial-gradient(ellipse at 50% 45%, #ffdb9c 0 4%, transparent 5%), radial-gradient(ellipse at 50% 43%, #ff78ad 0 12%, transparent 13%), radial-gradient(ellipse at 46% 40%, #bd72f0 0 22%, transparent 23%), linear-gradient(145deg,#311e52,#682f74 60%,#f08b9e); }
+    .bloom::before { content: ""; position: absolute; width: 3px; height: 58%; top: 42%; left: 50%; background: linear-gradient(#8ae0c6,#4c9b87); transform: rotate(7deg); transform-origin: top; }
+    .orbit { background: radial-gradient(circle at 70% 34%, #fca86c 0 9%, transparent 9.5%), radial-gradient(circle at 45% 58%, #7261d5 0 21%, transparent 21.5%), linear-gradient(135deg,#171f47,#22687a); }
+    .orbit::before { content: ""; position: absolute; width: 110%; height: 40%; left: -5%; top: 30%; border: 2px solid #b4e6e880; border-radius: 50%; transform: rotate(-25deg); }
+    .coast { background: linear-gradient(165deg, transparent 0 48%, #f1b77c 48.5% 50%, transparent 50.5%), linear-gradient(180deg,#f4a6b8 0%,#f3c99d 47%,#356f83 48%,#183c62 100%); }
+    .coast::before { content: ""; position: absolute; width: 45%; height: 45%; top: 10%; right: 12%; border-radius: 50%; background: #fff0c8; box-shadow: 0 0 48px #ffe8b8aa; }
+    .lines { background: repeating-linear-gradient(135deg, transparent 0 18px, #ffffff18 19px 20px), radial-gradient(ellipse at 30% 30%,#ff8cab,transparent 52%), linear-gradient(135deg,#533a94,#182b51); }
+    .lines::before { content: ""; position: absolute; inset: 17% 24%; border: 1px solid #ffffff80; border-radius: 50% 50% 8% 8%; transform: rotate(30deg); box-shadow: 0 0 28px #f9b4db50; }
+    .dawn { background: linear-gradient(180deg,#303875,#7959a2 45%,#f2a88f 46%,#f8d5ae 52%,#437e8b 53%,#17364e); }
+    .dawn::before { content: ""; position: absolute; width: 34%; aspect-ratio: 1; left: 33%; top: 25%; border-radius: 50%; background: #fff0bd; box-shadow: 0 0 52px #ffd6a088; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 760px) { .tile { grid-column: span 6; } }
+    @media (max-width: 520px) { .site-header { align-items: flex-start; flex-direction: column; } nav { width: 100%; } nav a { padding-left: .7rem; padding-right: .7rem; } .tile { grid-column: span 12; min-height: 250px; } }
+    @media (prefers-reduced-motion: reduce) { .tile { animation: none; } .art { transition: none; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">suchi<span style="color:var(--pink)">.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="gallery.html" aria-current="page">Gallery</a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="gallery-title">
+      <div class="eyebrow"><span class="spark"></span> Little moments, big color</div>
+      <h1 id="gallery-title"><span>Gallery.</span></h1>
+      <p>A collection of daydreams, colors, and places that feel a little like magic.</p>
+    </section>
+    <section class="gallery" aria-label="Gallery collection">
+      <article class="tile"><div class="art aurora" aria-hidden="true"></div><div class="caption"><h2>Blue hour</h2><p>Somewhere under the northern lights</p></div></article>
+      <article class="tile"><div class="art bloom" aria-hidden="true"></div><div class="caption"><h2>In full bloom</h2><p>A bright thought taking root</p></div></article>
+      <article class="tile"><div class="art orbit" aria-hidden="true"></div><div class="caption"><h2>Orbit</h2><p>Finding a little perspective</p></div></article>
+      <article class="tile"><div class="art coast" aria-hidden="true"></div><div class="caption"><h2>Golden coast</h2><p>One more minute in the sun</p></div></article>
+      <article class="tile"><div class="art lines" aria-hidden="true"></div><div class="caption"><h2>Soft geometry</h2><p>Playful shapes and quiet lines</p></div></article>
+      <article class="tile"><div class="art dawn" aria-hidden="true"></div><div class="caption"><h2>First light</h2><p>A fresh page, a fresh morning</p></div></article>
+    </section>
+  </main>
+</body>
+</html>
